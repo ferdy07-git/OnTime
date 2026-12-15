@@ -1,0 +1,15 @@
+# Esclude gli orari reali generati da Orario Facile 10
+Classi/*.html
+Docenti/*.html
+Aule/*.html
+
+# Mantiene le cartelle vuote nel repository
+!Classi/.gitkeep
+!Docenti/.gitkeep
+!Aule/.gitkeep
+
+# File di sistema e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
