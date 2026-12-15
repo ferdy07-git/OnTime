@@ -23,7 +23,7 @@ $html = file_get_contents($percorso);
 $html = preg_replace([
     '/<body\b[^>]*>.*?(<table\b)/is',
     '/\[?\s*<a\b[^>]*>\s*\[?Indice tabelle orario\]?\s*<\/a>\s*\]?/i',
-    '/(<(?:table|tr|td|th)\b[^>]*?)\s+(?:width|height)=["\']?\d+%?["\']?/i',
+    '/(<(?:table|tr|td|th)\b[^>]*?)\s+(?:width|height|border|bordercolor|cellspacing|cellpadding|style)=["\']?[^"\'>]+["\']?/i',
     '/<meta\s+name=["\']viewport["\'][^>]*>/i',
 ], ['<body>$1', '', '$1', ''], $html);
 
