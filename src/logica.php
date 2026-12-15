@@ -5,31 +5,26 @@ function e(mixed $val): string
     return htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8');
 }
 
-function formattaNome(string $nome, string $tipo): string
+function formattaNome(string $nome, string$tipo): string
 {
-    $pulito = trim(str_replace('_', ' ', $nome));
-    $pulito = preg_replace('/^.*\bOrario\s+/iu', '', $pulito);
-    $pulito = preg_replace('/\.{2,}$/', '.', $pulito);
+    $pulito = trim(str_replace('_', ' ', $nome));$pulito = preg_replace('/^.*\bOrario\s+/iu', '', $pulito);$pulito = preg_replace('/\.{2,}$/', '.',$pulito);
 
     return match ($tipo) {
         'Classe' => preg_replace_callback(
             '/^([1-5])\s*([a-z]+.*)$/iu',
-            fn($m) => $m[1] . 'ª ' . ucfirst($m[2]),
-            $pulito
+            fn($m) => $m[1] . 'ª ' . ucfirst($m[2]),$pulito
         ),
         'Aula' => preg_replace('/^(P[T12])\s*-?\s*(\d+)$/i', '$1 - $2', $pulito),
         default => $pulito,
     };
 }
 
-function caricaCategoria(string $cartella, string $tipo): array
+function caricaCategoria(string $cartella, string$tipo): array
 {
     $files = glob(__DIR__ . "/../{$cartella}/*.html") ?: [];
     $lista = [];
 
-    foreach ($files as $file) {
-        $base = pathinfo($file, PATHINFO_FILENAME);
-        $label = formattaNome($base, $tipo);
+    foreach ($files as $file) {$base = pathinfo($file, PATHINFO_FILENAME);$label = formattaNome($base,$tipo);
 
         $lista[] = [
             'label'  => $label,
@@ -38,10 +33,22 @@ function caricaCategoria(string $cartella, string $tipo): array
         ];
     }
 
-    usort($lista, fn($a, $b) => strnatcasecmp($a['label'], $b['label']));
+    usort($lista, fn($a,$b) => strnatcasecmp($a['label'],$b['label']));
     return $lista;
 }
 
-$classi  = caricaCategoria('Classi', 'Classe');
-$docenti = caricaCategoria('Docenti', 'Docente');
-$aule    = caricaCategoria('Aule', 'Aula');
+function renderIntestazione(): string
+{
+    return <<<HTML
+    <button type="button" id="theme-toggle" class="theme-btn btn-floating" aria-label="Cambia tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+    <header class="card-header">
+        <img src="assets/img/logo.png" alt="Logo I.T.E.T. Luigi Di Maggio" class="logo">
+        <h1>Orario Scolastico</h1>
+        <p class="sottotitolo">Istituto Tecnico Economico Tecnologico "Luigi Di Maggio" — San Giovanni Rotondo</p>
+        <span class="badge-anno">Anno Scolastico 2026/2027</span>
+    </header>
+    HTML;
+}
