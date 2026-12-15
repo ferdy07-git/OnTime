@@ -13,3 +13,6 @@ Aule/*.html
 Thumbs.db
 .vscode/
 .idea/
+# Script locali di automazione
+push_rapido.bat
+nuova_release.bat
