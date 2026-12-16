@@ -1,10 +1,10 @@
-# Orario Scolastico — I.T.E.T. "Luigi Di Maggio"
+# OnTime — Orario Scolastico I.T.E.T. "Luigi Di Maggio"
 
 Applicazione web PHP leggera e responsive per la consultazione rapida degli orari scolastici di **Classi**, **Docenti** e **Aule** dell'**Istituto Tecnico Economico Tecnologico "Luigi Di Maggio"** di San Giovanni Rotondo, progettata per affiancarsi direttamente all'esportazione web di **Orario Facile 10** servita tramite **Caddy**.
 
 ---
 
-## Funzionalità principali (`v3.0`)
+## Funzionalità principali (`v3.1.0`)
 
 * **Ricerca predittiva e filtri (`index.php`):**
   * Barra di ricerca in tempo reale su classi, docenti, piani, laboratori e palestre, tollerante ad accenti, separatori e abbreviazioni (es. `p1-12`, `p112`, `pt1`, `pale1`, `lab inf`).
@@ -16,14 +16,14 @@ Applicazione web PHP leggera e responsive per la consultazione rapida degli orar
   * **Mobile:** layout adattivo a 3 giorni con scorrimento orizzontale fluido, colonna degli orari fissa (`sticky`) e bordo continuo uniforme da `1px`.
   * **Evidenziazione del giorno corrente:** la colonna del giorno odierno (`LUN`–`SAB`) viene evidenziata automaticamente.
   * **Navigazione interna integrata:** tutti i link cliccabili all'interno delle celle (docenti, classi, aule e laboratori) vengono riscritti dinamicamente per restare all'interno dell'applicazione.
-* **Tema Chiaro / Scuro e PWA:** interfaccia minimal glass con cambio tema immediato salvato in `localStorage`, rilevamento del tema di sistema e `manifest.webmanifest` per aggiungere il sito alla schermata Home su smartphone.
+* **Tema Chiaro / Scuro, `OnTime` e PWA:** interfaccia minimal glass con cambio tema immediato salvato in `localStorage`, rilevamento del tema di sistema, icona dedicata `OnTime` e `manifest.webmanifest` per aggiungere il sito alla schermata Home su smartphone.
 
 ---
 
 ## Struttura del progetto
 
 * `assets/css/style.css` — Stili responsive, tema chiaro/scuro e layout tabelle
-* `assets/img/` — Logo e risorse grafiche dell'istituto
+* `assets/img/` — Logo dell'istituto e icona `OnTime.png`
 * `assets/js/utils.js` — Ricerca predittiva, filtri a chip, preferiti, giorno corrente, tema e overlay caricamento
 * `src/logica.php` — Parsing nomi file, indirizzi, piani, cache categorie e helper HTML
 * `Classi/` — File `.html` delle classi esportati da Orario Facile 10
@@ -32,6 +32,7 @@ Applicazione web PHP leggera e responsive per la consultazione rapida degli orar
 * `index.php` — Schermata principale con ricerca, filtri e preferiti
 * `orario.php` — Visualizzatore e parser delle tabelle orario
 * `manifest.webmanifest` — Configurazione per aggiunta alla schermata Home (PWA)
+* `pull_rapido.bat` / `push_rapido.bat` / `nuova_release.bat` — Script rapidi per Git e release
 * `.gitignore` / `LICENSE` / `README.md` — Configurazione repository, licenza e documentazione
 
 ---
