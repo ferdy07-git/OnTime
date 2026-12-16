@@ -4,17 +4,19 @@ Applicazione web PHP leggera e responsive per la consultazione rapida degli orar
 
 ---
 
-## Funzionalità principali (`v2.0.0`)
+## Funzionalità principali (`v3.0`)
 
-* **Ricerca istantanea e filtri avanzati (`index.php`):**
-  * Barra di ricerca in tempo reale su classi, docenti, piani, laboratori e palestre.
+* **Ricerca predittiva e filtri (`index.php`):**
+  * Barra di ricerca in tempo reale su classi, docenti, piani, laboratori e palestre, tollerante ad accenti, separatori e abbreviazioni (es. `p1-12`, `p112`, `pt1`, `pale1`, `lab inf`).
   * **Classi suddivise per indirizzo di studio:** raggruppamento automatico (*Amministrazione, Finanza e Marketing*, *Sistemi Informativi Aziendali*, *Biotecnologie Sanitarie*, *Elettrotecnica ed Elettronica*, *Informatica e Telecomunicazioni*) con filtri rapidi a chip per **Anno** e **Indirizzo**.
   * **Aule suddivise per piano e tipologia:** separazione automatica tra **Piano Terra**, **Primo Piano**, **Secondo Piano**, **Laboratori** e **Palestre** con filtri dedicati.
+  * **Tab `★ Preferiti`:** salvataggio degli orari preferiti nel browser (`localStorage`), senza necessità di login.
 * **Visualizzatore tabelle responsive (`orario.php`):**
   * **Desktop:** visualizzazione completa a 6 giorni senza scorrimento orizzontale.
   * **Mobile:** layout adattivo a 3 giorni con scorrimento orizzontale fluido, colonna degli orari fissa (`sticky`) e bordo continuo uniforme da `1px`.
-  * **Navigazione interna integrata:** tutti i link cliccabili all'interno delle celle (docenti, classi, aule e laboratori) vengono riscritti dinamicamente per restare all'interno dell'interfaccia dell'applicazione.
-* **Tema Chiaro / Scuro:** cambio tema immediato con salvataggio automatico delle preferenze nel browser (`localStorage`) e rilevamento automatico del tema di sistema.
+  * **Evidenziazione del giorno corrente:** la colonna del giorno odierno (`LUN`–`SAB`) viene evidenziata automaticamente.
+  * **Navigazione interna integrata:** tutti i link cliccabili all'interno delle celle (docenti, classi, aule e laboratori) vengono riscritti dinamicamente per restare all'interno dell'applicazione.
+* **Tema Chiaro / Scuro e PWA:** interfaccia minimal glass con cambio tema immediato salvato in `localStorage`, rilevamento del tema di sistema e `manifest.webmanifest` per aggiungere il sito alla schermata Home su smartphone.
 
 ---
 
@@ -22,13 +24,14 @@ Applicazione web PHP leggera e responsive per la consultazione rapida degli orar
 
 * `assets/css/style.css` — Stili responsive, tema chiaro/scuro e layout tabelle
 * `assets/img/` — Logo e risorse grafiche dell'istituto
-* `assets/js/utils.js` — Ricerca live, filtri a chip, tema e overlay caricamento
-* `src/logica.php` — Parsing nomi file, indirizzi, piani e helper HTML
+* `assets/js/utils.js` — Ricerca predittiva, filtri a chip, preferiti, giorno corrente, tema e overlay caricamento
+* `src/logica.php` — Parsing nomi file, indirizzi, piani, cache categorie e helper HTML
 * `Classi/` — File `.html` delle classi esportati da Orario Facile 10
 * `Docenti/` — File `.html` dei docenti esportati da Orario Facile 10
 * `Aule/` — File `.html` delle aule, laboratori e palestre esportati da Orario Facile 10
-* `index.php` — Schermata principale con ricerca e filtri
+* `index.php` — Schermata principale con ricerca, filtri e preferiti
 * `orario.php` — Visualizzatore e parser delle tabelle orario
+* `manifest.webmanifest` — Configurazione per aggiunta alla schermata Home (PWA)
 * `.gitignore` / `LICENSE` / `README.md` — Configurazione repository, licenza e documentazione
 
 ---
@@ -41,15 +44,21 @@ Applicazione web PHP leggera e responsive per la consultazione rapida degli orar
 
 ### 1. Utilizzo diretto sul server della scuola (Caddy)
 Sul server dove Orario Facile 10 pubblica già le directory `Classi/`, `Docenti/` e `Aule/` (es. `orario.itdimaggio.edu.it/2026/`):
-1. Copia i file dell'applicazione (`index.php`, `orario.php`, `src/`, `assets/`) nella stessa directory dell'anno scolastico, accanto alle cartelle `Classi/`, `Docenti/` e `Aule/`.
-2. Abilita PHP-FPM nel `Caddyfile` del dominio in modo che `index.php` venga servito automaticamente come pagina principale al posto dell'elenco directory:
+1. Copia i file dell'applicazione (`index.php`, `orario.php`, `manifest.webmanifest`, `src/`, `assets/`) nella stessa directory dell'anno scolastico, accanto alle cartelle `Classi/`, `Docenti/` e `Aule/`.
+2. Abilita PHP-FPM nel `Caddyfile` del dominio dando priorità a `index.php` rispetto all'eventuale `index.html` di Orario Facile 10:
 
 ```caddyfile
 orario.itdimaggio.edu.it {
     root * /var/www/orario
-    encode gzip
-    php_fastcgi unix//run/php/php-fpm.sock
-    file_server
+    encode zstd gzip
+
+    php_fastcgi unix//run/php/php-fpm.sock {
+        index index.php
+    }
+
+    file_server {
+        index index.php
+    }
 }
 ```
 
