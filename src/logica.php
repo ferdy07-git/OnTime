@@ -5,35 +5,117 @@ function e(mixed $val): string
     return htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8');
 }
 
-function formattaNome(string $nome, string$tipo): string
+function nomeIndirizzo(string $codice): string
 {
-    $pulito = trim(str_replace('_', ' ', $nome));$pulito = preg_replace('/^.*\bOrario\s+/iu', '', $pulito);$pulito = preg_replace('/\.{2,}$/', '.',$pulito);
+    $mappa = [
+        'fm'  => 'Amministrazione, Finanza e Marketing',
+        'sia' => 'Sistemi Informativi Aziendali',
+        'b'   => 'Biotecnologie Sanitarie',
+        'i'   => 'Informatica e Telecomunicazioni',
+        'e'   => 'Elettrotecnica ed Elettronica',
+    ];
+
+    $chiave = mb_strtolower($codice, 'UTF-8');
+    return $mappa[$chiave] ?? strtoupper($codice);
+}
+
+function analizzaClasse(string $label): array
+{
+    if (preg_match('/^([1-5])ª?\s*([a-z]+)$/iu', trim($label), $m)) {
+        $anno = $m[1];
+        $suffisso = mb_strtolower($m[2], 'UTF-8');
+
+        $codiciNoti = ['fm', 'sia','b', 'i', 'e'];
+        $codice = in_array($suffisso, $codiciNoti, true)
+            ? $suffisso
+            : mb_substr($suffisso, 1, null, 'UTF-8');
+
+        return [
+            'anno'   => $anno,
+            'gruppo' => nomeIndirizzo($codice),
+        ];
+    }
+
+    return ['anno' => '', 'gruppo' => 'Altre classi'];
+}
+
+function analizzaAula(string $label): array
+{
+    $testo = trim($label);
+
+    if (preg_match('/^palestr/iu', $testo)) {
+        return ['tipoAula' => 'Palestra', 'piano' => '', 'gruppo' => 'Palestre'];
+    }
+
+    if (preg_match('/\blab\b|\blaboratori/iu', $testo)) {
+        return ['tipoAula' => 'Laboratorio', 'piano' => '', 'gruppo' => 'Laboratori'];
+    }
+
+    if (preg_match('/^P(T|[1-9])\b/i', $testo, $m)) {
+        $cod = strtoupper($m[1]);
+        $nomePiano = match ($cod) {
+            'T' => 'Piano Terra',
+            '1' => 'Primo Piano',
+            '2' => 'Secondo Piano',
+            '3' => 'Terzo Piano',
+            default => "Piano {$cod}",
+        };
+
+        return ['tipoAula' => 'Aula', 'piano' => $nomePiano, 'gruppo' => $nomePiano];
+    }
+
+    return ['tipoAula' => 'Aula', 'piano' => '', 'gruppo' => 'Altre aule'];
+}
+
+function formattaNome(string $nome, string $tipo): string
+{
+    $pulito = trim(str_replace('_', ' ', $nome));
+    $pulito = preg_replace('/^.*\bOrario\s+/iu', '', $pulito);
+    $pulito = preg_replace('/\.{2,}$/', '.', $pulito);
 
     return match ($tipo) {
         'Classe' => preg_replace_callback(
             '/^([1-5])\s*([a-z]+.*)$/iu',
-            fn($m) => $m[1] . 'ª ' . ucfirst($m[2]),$pulito
+            fn($m) => $m[1] . 'ª ' . ucfirst($m[2]),
+            $pulito
         ),
-        'Aula' => preg_replace('/^(P[T12])\s*-?\s*(\d+)$/i', '$1 - $2', $pulito),
+        'Aula' => preg_replace('/^(P[T1-9])\s*-?\s*(\d+)$/i', '$1 - $2', $pulito),
         default => $pulito,
     };
 }
 
-function caricaCategoria(string $cartella, string$tipo): array
+function caricaCategoria(string $cartella, string $tipo): array
 {
     $files = glob(__DIR__ . "/../{$cartella}/*.html") ?: [];
     $lista = [];
 
-    foreach ($files as $file) {$base = pathinfo($file, PATHINFO_FILENAME);$label = formattaNome($base,$tipo);
+    foreach ($files as $file) {
+        $base = pathinfo($file, PATHINFO_FILENAME);
+        $label = formattaNome($base, $tipo);
+        $meta = match ($tipo) {
+            'Classe' => analizzaClasse($label),
+            'Aula'   => analizzaAula($label),
+            default  => ['gruppo' => ''],
+        };
+
+        $extraSearch = implode(' ', array_filter([
+            $meta['gruppo'] ?? '',
+            $meta['tipoAula'] ?? '',
+            $meta['piano'] ?? '',
+        ]));
 
         $lista[] = [
-            'label'  => $label,
-            'search' => mb_strtolower("{$label} {$base}", 'UTF-8'),
-            'url'    => 'orario.php?cat=' . urlencode($cartella) . '&file=' . urlencode(basename($file)),
+            'label'    => $label,
+            'anno'     => $meta['anno'] ?? '',
+            'gruppo'   => $meta['gruppo'] ?? '',
+            'tipoAula' => $meta['tipoAula'] ?? '',
+            'piano'    => $meta['piano'] ?? '',
+            'search'   => mb_strtolower(trim("{$label} {$base} {$extraSearch}"), 'UTF-8'),
+            'url'      => 'orario.php?cat=' . urlencode($cartella) . '&file=' . urlencode(basename($file)),
         ];
     }
 
-    usort($lista, fn($a,$b) => strnatcasecmp($a['label'],$b['label']));
+    usort($lista, fn($a, $b) => strnatcasecmp($a['label'], $b['label']));
     return $lista;
 }
 

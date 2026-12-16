@@ -58,41 +58,74 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearBtn = document.getElementById('clear-q');
     const spinner = document.querySelector('.search-spinner');
     const noResults = document.getElementById('no-results');
+    const filtriClassi = document.getElementById('filtri-classi');
+    const filtriAule = document.getElementById('filtri-aule');
     const tabs = document.querySelectorAll('.tab');
     const sezioni = [...document.querySelectorAll('.sezione')];
+    const sottogruppi = [...document.querySelectorAll('.sottogruppo')];
     const items = [...document.querySelectorAll('.item')];
 
     let categoria = 'tutti';
+    const filtriAttivi = { anno: 'tutti', gruppo: 'tutti', tipoAula: 'tutti', piano: 'tutti' };
     let primoMatch = null;
     let spinTimer = null;
+
+    const resetFiltriExtra = () => {
+        Object.keys(filtriAttivi).forEach((k) => { filtriAttivi[k] = 'tutti'; });
+        document.querySelectorAll('.filtri-extra .chip').forEach((c) => {
+            c.classList.toggle('active', c.dataset.val === 'tutti');
+        });
+    };
 
     const filtra = () => {
         const query = input.value.toLowerCase().trim();
         clearBtn.hidden = !query;
+        if (filtriClassi) filtriClassi.hidden = categoria !== 'Classe';
+        if (filtriAule) filtriAule.hidden = categoria !== 'Aula';
+
         primoMatch = null;
         let totVisibili = 0;
+        const haFiltriExtra = Object.values(filtriAttivi).some((v) => v !== 'tutti');
 
         items.forEach((el) => el.classList.remove('first-match'));
 
         for (const sez of sezioni) {
-            if (categoria !== 'tutti' && sez.dataset.tipo !== categoria) {
+            const tipoSez = sez.dataset.tipo;
+            if (categoria !== 'tutti' && tipoSez !== categoria) {
                 sez.hidden = true;
                 continue;
             }
 
             let visibili = 0;
             for (const el of sez.querySelectorAll('.item')) {
-                const ok = el.dataset.search.includes(query);
+                let ok = el.dataset.search.includes(query);
+
+                if (ok && tipoSez === 'Classe') {
+                    ok = (filtriAttivi.anno === 'tutti' || el.dataset.anno === filtriAttivi.anno)
+                      && (filtriAttivi.gruppo === 'tutti' || el.dataset.gruppo === filtriAttivi.gruppo);
+                } else if (ok && tipoSez === 'Aula') {
+                    ok = (filtriAttivi.tipoAula === 'tutti' || el.dataset.tipoAula === filtriAttivi.tipoAula)
+                      && (filtriAttivi.piano === 'tutti' || el.dataset.piano === filtriAttivi.piano);
+                }
+
                 el.hidden = !ok;
                 if (ok) {
                     visibili++;
                     totVisibili++;
-                    if (!primoMatch && query) primoMatch = el;
+                    if (!primoMatch && (query || haFiltriExtra)) {
+                        primoMatch = el;
+                    }
                 }
             }
 
             sez.querySelector('.count').textContent = visibili;
             sez.hidden = visibili === 0;
+        }
+
+        for (const sub of sottogruppi) {
+            const countSub = sub.querySelectorAll('.item:not([hidden])').length;
+            sub.querySelector('.sub-count').textContent = countSub;
+            sub.hidden = countSub === 0;
         }
 
         primoMatch?.classList.add('first-match');
@@ -119,6 +152,29 @@ document.addEventListener('DOMContentLoaded', () => {
             tabs.forEach((t) => t.classList.remove('active'));
             tab.classList.add('active');
             categoria = tab.dataset.cat;
+            resetFiltriExtra();
+            filtra();
+        });
+    });
+
+    document.querySelectorAll('.filtri-extra').forEach((box) => {
+        box.addEventListener('click', (e) => {
+            const chip = e.target.closest('.chip');
+            if (!chip) return;
+
+            const chiave = chip.dataset.filter;
+            filtriAttivi[chiave] = chip.dataset.val;
+            box.querySelectorAll(`[data-filter="${chiave}"]`).forEach((c) => c.classList.remove('active'));
+            chip.classList.add('active');
+
+            // Se si seleziona un piano specifico, imposta automaticamente tipologia "Aule" (o resetta se era su Laboratori/Palestre)
+            if (chiave === 'piano' && chip.dataset.val !== 'tutti' && filtriAttivi.tipoAula !== 'tutti' && filtriAttivi.tipoAula !== 'Aula') {
+                filtriAttivi.tipoAula = 'Aula';
+                box.querySelectorAll('[data-filter="tipoAula"]').forEach((c) => {
+                    c.classList.toggle('active', c.dataset.val === 'Aula');
+                });
+            }
+
             filtra();
         });
     });
