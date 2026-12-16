@@ -36,7 +36,8 @@ $html = preg_replace([
     '/<body\b[^>]*>.*?(<table\b)/is',
     '/\[?\s*<a\b[^>]*>\s*\[?Indice tabelle orario\]?\s*<\/a>\s*\]?/i',
     '/<meta\s+(?:name=["\']viewport["\']|charset=)[^>]*>/i',
-], ['<body>$1', '', ''], $html);
+    '/<title\b[^>]*>.*?<\/title>/is',
+], ['<body>$1', '', '', ''], $html);
 
 $html = preg_replace_callback(
     '/<(table|tr|td|th)\b[^>]*>/i',
@@ -94,10 +95,12 @@ $html = preg_replace_callback(
     $html
 );
 
+$pageTitle = e("{$tipo} {$titolo} — OnTime");
 $headAssets = <<<HTML
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0e7490">
+<title>{$pageTitle}</title>
 <link rel="icon" type="image/png" href="assets/img/OnTime.png">
 <link rel="apple-touch-icon" href="assets/img/OnTime.png">
 <link rel="manifest" href="manifest.webmanifest">

@@ -181,7 +181,9 @@ function renderIntestazione(): string
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
     </button>
     <header class="card-header">
-        <img src="assets/img/logo.png" alt="Logo I.T.E.T. Luigi Di Maggio" class="logo" width="1251" height="511">
+        <a href="https://itdimaggio.edu.it/" target="_blank" rel="noopener noreferrer" class="logo-link" title="Visita il sito dell'I.T.E.T. Luigi Di Maggio">
+            <img src="assets/img/logo.png" alt="Logo I.T.E.T. Luigi Di Maggio" class="logo" width="1251" height="511">
+        </a>
         <h1>Orario Scolastico</h1>
         <p class="sottotitolo">Istituto Tecnico Economico Tecnologico "Luigi Di Maggio" — San Giovanni Rotondo</p>
         <span class="badge-anno">Anno Scolastico 2026/2027</span>

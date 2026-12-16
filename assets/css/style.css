@@ -152,12 +152,24 @@ body {
     gap: .45rem;
     padding-inline: 2.6rem;
 
+    & .logo-link {
+        display: inline-block;
+        line-height: 0;
+        text-decoration: none;
+        margin-bottom: .2rem;
+        transition: transform .15s, opacity .15s;
+
+        &:hover {
+            opacity: .9;
+            transform: scale(1.02);
+        }
+    }
+
     & .logo {
         display: block;
         width: clamp(165px, 22vw, 250px);
         max-width: 100%;
         height: auto;
-        margin-bottom: .2rem;
     }
 
     & h1 {
