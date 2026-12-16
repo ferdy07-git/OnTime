@@ -20,21 +20,41 @@ Applicazione web PHP leggera e responsive per la consultazione rapida degli orar
 
 ## Struttura del progetto
 
-```text
-Gestione_Orari_ITET_Di_Maggio/
-├── assets/
-│   ├── css/
-│   │   └── style.css        # Stili responsive, tema chiaro/scuro e layout tabelle
-│   ├── img/                 # Logo e risorse grafiche dell'istituto
-│   └── js/
-│       └── utils.js         # Ricerca live, filtri a chip, tema e overlay caricamento
-├── src/
-│   └── logica.php           # Parsing nomi file, indirizzi, piani e helper HTML
-├── Classi/                  # File .html delle classi esportati da Orario Facile 10
-├── Docenti/                 # File .html dei docenti esportati da Orario Facile 10
-├── Aule/                    # File .html delle aule/laboratori esportati da Orario Facile 10
-├── index.php                # Schermata principale con ricerca e filtri
-├── orario.php               # Visualizzatore e parser delle tabelle orario
-├── .gitignore
-├── LICENSE
-└── README.md
+* `assets/css/style.css` — Stili responsive, tema chiaro/scuro e layout tabelle
+* `assets/img/` — Logo e risorse grafiche dell'istituto
+* `assets/js/utils.js` — Ricerca live, filtri a chip, tema e overlay caricamento
+* `src/logica.php` — Parsing nomi file, indirizzi, piani e helper HTML
+* `Classi/` — File `.html` delle classi esportati da Orario Facile 10
+* `Docenti/` — File `.html` dei docenti esportati da Orario Facile 10
+* `Aule/` — File `.html` delle aule, laboratori e palestre esportati da Orario Facile 10
+* `index.php` — Schermata principale con ricerca e filtri
+* `orario.php` — Visualizzatore e parser delle tabelle orario
+* `.gitignore` / `LICENSE` / `README.md` — Configurazione repository, licenza e documentazione
+
+---
+
+## Requisiti e Avvio
+
+### Requisiti
+* Server web con **PHP 8.0 o superiore** (es. Apache/XAMPP, Nginx o Caddy).
+* Nessun database richiesto: l'applicazione legge direttamente i file `.html` nelle cartelle locali.
+
+### Come avviarlo
+1. Copia la cartella del progetto nella directory principale del tuo server web (es. `htdocs/` su XAMPP o `/var/www/html/` su Linux).
+2. Inserisci i file `.html` esportati da **Orario Facile 10** nelle rispettive cartelle:
+   * `Classi/`
+   * `Docenti/`
+   * `Aule/`
+3. Apri dal browser `http://localhost/Gestione_Orari_ITET_Di_Maggio/index.php`.
+
+---
+
+## Aggiornamento degli orari
+
+Per aggiornare l'orario durante l'anno scolastico è sufficiente sostituire i file `.html` all'interno delle cartelle `Classi/`, `Docenti/` e `Aule/`: la web app riconoscerà automaticamente eventuali nuove classi, docenti, laboratori o variazioni senza richiedere modifiche al codice.
+
+---
+
+## Licenza
+
+Distribuito sotto licenza inclusa nel file [`LICENSE`](LICENSE).
