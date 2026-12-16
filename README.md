@@ -1,6 +1,6 @@
 # Orario Scolastico — I.T.E.T. "Luigi Di Maggio"
 
-Applicazione web PHP leggera e responsive per la consultazione rapida degli orari scolastici di **Classi**, **Docenti** e **Aule** dell'**Istituto Tecnico Economico Tecnologico "Luigi Di Maggio"** di San Giovanni Rotondo, progettata per valorizzare e rendere navigabili i file HTML esportati da **Orario Facile 10**.
+Applicazione web PHP leggera e responsive per la consultazione rapida degli orari scolastici di **Classi**, **Docenti** e **Aule** dell'**Istituto Tecnico Economico Tecnologico "Luigi Di Maggio"** di San Giovanni Rotondo, progettata per affiancarsi direttamente all'esportazione web di **Orario Facile 10** servita tramite **Caddy**.
 
 ---
 
@@ -33,28 +33,21 @@ Applicazione web PHP leggera e responsive per la consultazione rapida degli orar
 
 ---
 
-## Requisiti e Avvio
+## Installazione e Integrazione con il Server della Scuola (Caddy)
 
 ### Requisiti
-* Server web con **PHP 8.0 o superiore** (es. Apache/XAMPP, Nginx o Caddy).
-* Nessun database richiesto: l'applicazione legge direttamente i file `.html` nelle cartelle locali.
+* Server web **Caddy** (o Apache/Nginx) con **PHP-FPM / PHP 8.0+** attivo.
+* Nessun database richiesto: l'applicazione legge direttamente le cartelle `Classi/`, `Docenti/` e `Aule/` già generate da Orario Facile 10.
 
-### Come avviarlo
-1. Copia la cartella del progetto nella directory principale del tuo server web (es. `htdocs/` su XAMPP o `/var/www/html/` su Linux).
-2. Inserisci i file `.html` esportati da **Orario Facile 10** nelle rispettive cartelle:
-   * `Classi/`
-   * `Docenti/`
-   * `Aule/`
-3. Apri dal browser `http://localhost/Gestione_Orari_ITET_Di_Maggio/index.php`.
+### 1. Utilizzo diretto sul server della scuola (Caddy)
+Sul server dove Orario Facile 10 pubblica già le directory `Classi/`, `Docenti/` e `Aule/` (es. `orario.itdimaggio.edu.it/2026/`):
+1. Copia i file dell'applicazione (`index.php`, `orario.php`, `src/`, `assets/`) nella stessa directory dell'anno scolastico, accanto alle cartelle `Classi/`, `Docenti/` e `Aule/`.
+2. Abilita PHP-FPM nel `Caddyfile` del dominio in modo che `index.php` venga servito automaticamente come pagina principale al posto dell'elenco directory:
 
----
-
-## Aggiornamento degli orari
-
-Per aggiornare l'orario durante l'anno scolastico è sufficiente sostituire i file `.html` all'interno delle cartelle `Classi/`, `Docenti/` e `Aule/`: la web app riconoscerà automaticamente eventuali nuove classi, docenti, laboratori o variazioni senza richiedere modifiche al codice.
-
----
-
-## Licenza
-
-Distribuito sotto licenza inclusa nel file [`LICENSE`](LICENSE).
+```caddyfile
+orario.itdimaggio.edu.it {
+    root * /var/www/orario
+    encode gzip
+    php_fastcgi unix//run/php/php-fpm.sock
+    file_server
+}
