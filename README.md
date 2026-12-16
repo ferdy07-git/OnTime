@@ -4,6 +4,18 @@ Applicazione web PHP leggera e responsive per la consultazione rapida degli orar
 
 ---
 
+## Anteprima
+
+| Desktop — Home | Desktop — Orario |
+| :---: | :---: |
+| ![Home Desktop](docs/screenshots/desktop-home.jpg) | ![Orario Desktop](docs/screenshots/desktop-orario.jpg) |
+
+| Mobile — Home | Mobile — Orario |
+| :---: | :---: |
+| <img src="docs/screenshots/mobile-home.jpg" alt="Home Mobile" width="260"> | <img src="docs/screenshots/mobile-orario.jpg" alt="Orario Mobile" width="260"> |
+
+---
+
 ## Funzionalità principali (`v3.1.0`)
 
 * **Ricerca predittiva e filtri (`index.php`):**
