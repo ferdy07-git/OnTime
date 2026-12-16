@@ -472,9 +472,39 @@ body {
 /* Pagina singolo orario - Desktop */
 .card-orario {
     width: min(95vw, 1240px);
+    padding: clamp(0.85rem, 1.4vw, 1.25rem) clamp(0.95rem, 2.2vw, 2rem);
+    gap: clamp(0.55rem, 0.95vw, 0.8rem);
 
-    & > *:not(.btn-indietro):not(.theme-btn):not(.card-header):not(.titolo-orario-row):not(.table-scroll),
-    & > *:not(.btn-indietro):not(.theme-btn):not(.card-header):not(.titolo-orario-row):not(.table-scroll) :is(font, span, p, div, a, a:visited) {
+    & .card-header {
+        gap: 0.2rem;
+
+        & .logo {
+            width: clamp(120px, 13vw, 160px);
+            margin-bottom: 0;
+        }
+
+        & h1 {
+            font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+        }
+    }
+
+    & .sottotitolo {
+        font-size: clamp(0.76rem, 0.95vw, 0.86rem);
+    }
+
+    & .badge-anno {
+        margin-top: 0;
+        font-size: 0.68rem;
+        padding: .16rem .6rem;
+    }
+
+    & .app-footer {
+        padding-top: .55rem;
+        margin-top: 0;
+    }
+
+    & > *:not(.btn-indietro):not(.theme-btn):not(.card-header):not(.titolo-orario-row):not(.table-scroll):not(.app-footer),
+    & > *:not(.btn-indietro):not(.theme-btn):not(.card-header):not(.titolo-orario-row):not(.table-scroll):not(.app-footer) :is(font, span, p, div, a, a:visited) {
         font-family: inherit !important;
         font-size: clamp(0.8rem, 1.1vw, 0.95rem) !important;
         font-weight: 400 !important;
@@ -483,7 +513,7 @@ body {
         max-width: 100%;
     }
 
-    & > *:not(.btn-indietro):not(.theme-btn):not(.card-header):not(.titolo-orario-row):not(.table-scroll) a:hover {
+    & > *:not(.btn-indietro):not(.theme-btn):not(.card-header):not(.titolo-orario-row):not(.table-scroll):not(.app-footer) a:hover {
         color: var(--primary) !important;
     }
 
@@ -491,7 +521,7 @@ body {
         width: 100% !important;
         max-width: 100% !important;
         table-layout: fixed;
-        margin: .25rem auto .75rem !important;
+        margin: .1rem auto .25rem !important;
         border-collapse: collapse !important;
         border-spacing: 0 !important;
         border: 1px solid #000000 !important;
@@ -513,7 +543,7 @@ body {
             white-space: normal !important;
             word-break: break-word;
             overflow-wrap: break-word;
-            padding: clamp(0.25rem, 0.65vw, 0.55rem) clamp(0.15rem, 0.45vw, 0.4rem) !important;
+            padding: clamp(0.2rem, 0.42vw, 0.36rem) clamp(0.15rem, 0.4vw, 0.35rem) !important;
             font-size: clamp(0.6rem, 0.95vw, 0.88rem) !important;
             line-height: 1.25 !important;
             vertical-align: middle;
@@ -549,7 +579,7 @@ body {
     justify-content: center;
     flex-wrap: wrap;
     gap: .65rem;
-    margin-bottom: -.35rem;
+    margin-bottom: 0;
 }
 
 .fav-btn {
@@ -865,7 +895,7 @@ body {
             }
         }
 
-        & > *:not(.btn-indietro):not(.theme-btn):not(.card-header):not(.titolo-orario-row):not(.table-scroll) {
+        & > *:not(.btn-indietro):not(.theme-btn):not(.card-header):not(.titolo-orario-row):not(.table-scroll):not(.app-footer) {
             font-size: 0.68rem !important;
             line-height: 1.2;
             margin-top: 0.1rem;
@@ -905,6 +935,48 @@ body {
             & th:first-child {
                 width: 9.5% !important;
             }
+        }
+    }
+}
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-top: 1rem;
+    margin-top: .35rem;
+    border-top: 1px solid var(--border);
+    font-size: clamp(0.92rem, 1.15vw, 1.04rem);
+    color: var(--muted);
+
+    & .app-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+    }
+
+    & img {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: block;
+    }
+
+    & strong {
+        color: var(--text);
+        font-weight: 700;
+    }
+
+    & .app-github {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color .15s;
+
+        &:hover {
+            color: var(--primary);
+            text-decoration: underline;
         }
     }
 }

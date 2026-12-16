@@ -59,11 +59,11 @@ asort($pianiDisponibili);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1e3a8a">
-    <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <link rel="apple-touch-icon" href="assets/img/logo.png">
+    <meta name="theme-color" content="#0e7490">
+    <link rel="icon" type="image/png" href="assets/img/OnTime.png">
+    <link rel="apple-touch-icon" href="assets/img/OnTime.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <title>Orario Scolastico - I.T.E.T. "Luigi Di Maggio"</title>
+    <title>OnTime — Orario Scolastico I.T.E.T. "Luigi Di Maggio"</title>
     <script>
         document.documentElement.dataset.theme = localStorage.getItem('tema')
             || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -233,6 +233,7 @@ asort($pianiDisponibili);
 
             <p class="empty-msg" id="no-results" hidden>Nessun orario trovato.</p>
         </div>
+        <?= renderFooter() ?>
     </main>
 </body>
 </html>

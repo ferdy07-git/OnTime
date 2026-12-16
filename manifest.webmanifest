@@ -1,15 +1,16 @@
 {
-  "name": "Orario Scolastico - I.T.E.T. Luigi Di Maggio",
-  "short_name": "Orario Di Maggio",
+  "name": "OnTime — Orario Scolastico I.T.E.T. Luigi Di Maggio",
+  "short_name": "OnTime",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f8fafc",
-  "theme_color": "#1e3a8a",
+  "theme_color": "#0e7490",
   "icons": [
     {
-      "src": "assets/img/logo.png",
-      "sizes": "1251x511",
-      "type": "image/png"
+      "src": "assets/img/OnTime.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

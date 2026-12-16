@@ -97,9 +97,9 @@ $html = preg_replace_callback(
 $headAssets = <<<HTML
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1e3a8a">
-<link rel="icon" type="image/png" href="assets/img/logo.png">
-<link rel="apple-touch-icon" href="assets/img/logo.png">
+<meta name="theme-color" content="#0e7490">
+<link rel="icon" type="image/png" href="assets/img/OnTime.png">
+<link rel="apple-touch-icon" href="assets/img/OnTime.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
     document.documentElement.dataset.theme = localStorage.getItem('tema')
@@ -127,7 +127,7 @@ $aperturaCard = '<main class="card card-orario">'
 
 $html = preg_replace(
     ['/<\/head>/i', '/(<body\b[^>]*>)/i', '/(<table\b)/i', '/(<\/table>)/i', '/<\/body>/i'],
-    [$headAssets . '</head>', '$1' . $aperturaCard, '<div class="table-scroll">$1', '$1</div>', '</main></body>'],
+    [$headAssets . '</head>', '$1' . $aperturaCard, '<div class="table-scroll">$1', '$1</div>', renderFooter() . '</main></body>'],
     $html,
     1
 );
