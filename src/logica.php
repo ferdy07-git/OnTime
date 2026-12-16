@@ -32,7 +32,7 @@ function analizzaClasse(string $label): array
 
         return [
             'anno'   => $anno,
-            'gruppo' => nomeIndirizzo($codice),
+            'gruppo' => $codice !== '' ? nomeIndirizzo($codice) : 'Altre classi',
         ];
     }
 
@@ -86,7 +86,23 @@ function formattaNome(string $nome, string $tipo): string
 
 function caricaCategoria(string $cartella, string $tipo): array
 {
-    $files = glob(__DIR__ . "/../{$cartella}/*.html") ?: [];
+    $dir = __DIR__ . "/../{$cartella}";
+    $dirMtime = @filemtime($dir) ?: 0;
+    $tmpDir = sys_get_temp_dir();
+    $cacheFile = null;
+
+    if ($dirMtime > 0 && $tmpDir !== '' && @is_writable($tmpDir)) {
+        $chiave = md5(realpath($dir) . '|' . $tipo . '|' . $dirMtime . '|' . (@filemtime(__FILE__) ?: 0));
+        $cacheFile = rtrim($tmpDir, '/\\') . DIRECTORY_SEPARATOR . "orario_cat_{$chiave}.json";
+        if (is_file($cacheFile)) {
+            $cached = @json_decode((string) @file_get_contents($cacheFile), true);
+            if (is_array($cached)) {
+                return $cached;
+            }
+        }
+    }
+
+    $files = glob("{$dir}/*.html") ?: [];
     $lista = [];
 
     foreach ($files as $file) {
@@ -116,7 +132,45 @@ function caricaCategoria(string $cartella, string $tipo): array
     }
 
     usort($lista, fn($a, $b) => strnatcasecmp($a['label'], $b['label']));
+
+    if ($cacheFile !== null) {
+        $tmpFile = $cacheFile . '.' . getmypid() . '.tmp';
+        if (@file_put_contents($tmpFile, json_encode($lista, JSON_UNESCAPED_UNICODE), LOCK_EX) !== false) {
+            @rename($tmpFile, $cacheFile);
+        } else {
+            @unlink($tmpFile);
+        }
+    }
+
     return $lista;
+}
+
+function inviaCacheHeaders(string $etagSeed, int $lastModified): void
+{
+    if (headers_sent()) {
+        return;
+    }
+
+    $etag = '"' . md5($etagSeed . '|' . $lastModified) . '"';
+    header('Cache-Control: public, max-age=60, must-revalidate');
+    header('ETag: ' . $etag);
+    header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $lastModified) . ' GMT');
+
+    $ifNoneMatch = $_SERVER['HTTP_IF_NONE_MATCH'] ?? '';
+    $ifModifiedSince = $_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? '';
+
+    if ($ifNoneMatch !== '' && trim($ifNoneMatch) === $etag) {
+        http_response_code(304);
+        exit;
+    }
+
+    if ($ifNoneMatch === '' && $ifModifiedSince !== '') {
+        $since = strtotime($ifModifiedSince);
+        if ($since !== false && $since >= $lastModified) {
+            http_response_code(304);
+            exit;
+        }
+    }
 }
 
 function renderIntestazione(): string
@@ -127,7 +181,7 @@ function renderIntestazione(): string
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
     </button>
     <header class="card-header">
-        <img src="assets/img/logo.png" alt="Logo I.T.E.T. Luigi Di Maggio" class="logo">
+        <img src="assets/img/logo.png" alt="Logo I.T.E.T. Luigi Di Maggio" class="logo" width="1251" height="511">
         <h1>Orario Scolastico</h1>
         <p class="sottotitolo">Istituto Tecnico Economico Tecnologico "Luigi Di Maggio" — San Giovanni Rotondo</p>
         <span class="badge-anno">Anno Scolastico 2026/2027</span>

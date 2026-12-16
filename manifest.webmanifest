@@ -1,0 +1,15 @@
+{
+  "name": "Orario Scolastico - I.T.E.T. Luigi Di Maggio",
+  "short_name": "Orario Di Maggio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "assets/img/logo.png",
+      "sizes": "1251x511",
+      "type": "image/png"
+    }
+  ]
+}

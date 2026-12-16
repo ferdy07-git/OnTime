@@ -1,8 +1,8 @@
 <?php
 require_once __DIR__ . '/src/logica.php';
 
-$cat  = $_GET['cat'] ?? '';
-$file = basename($_GET['file'] ?? '');
+$cat  = is_string($_GET['cat'] ?? null) ? $_GET['cat'] : '';
+$file = is_string($_GET['file'] ?? null) ? basename($_GET['file']) : '';
 $mappaCat = [
     'Classi'  => ['Classe',  'ORARIO CLASSE '],
     'Docenti' => ['Docente', 'ORARIO DOCENTE '],
@@ -10,10 +10,22 @@ $mappaCat = [
 ];
 
 $percorso = __DIR__ . "/{$cat}/{$file}";
-if (!isset($mappaCat[$cat]) || pathinfo($file, PATHINFO_EXTENSION) !== 'html' || !is_file($percorso)) {
+if (!isset($mappaCat[$cat]) || strtolower(pathinfo($file, PATHINFO_EXTENSION)) !== 'html' || !is_file($percorso)) {
     header('Location: index.php');
     exit;
 }
+
+$cssVer = filemtime(__DIR__ . '/assets/css/style.css') ?: 0;
+$jsVer  = filemtime(__DIR__ . '/assets/js/utils.js') ?: 0;
+$fileMtime = filemtime($percorso) ?: 0;
+$lastModified = max(
+    $fileMtime,
+    filemtime(__FILE__) ?: 0,
+    filemtime(__DIR__ . '/src/logica.php') ?: 0,
+    $cssVer,
+    $jsVer
+);
+inviaCacheHeaders("orario|{$cat}|{$file}|{$fileMtime}", $lastModified);
 
 [$tipo, $prefisso] = $mappaCat[$cat];
 $titolo = formattaNome(pathinfo($file, PATHINFO_FILENAME), $tipo);
@@ -23,7 +35,7 @@ $html = file_get_contents($percorso);
 $html = preg_replace([
     '/<body\b[^>]*>.*?(<table\b)/is',
     '/\[?\s*<a\b[^>]*>\s*\[?Indice tabelle orario\]?\s*<\/a>\s*\]?/i',
-    '/<meta\s+name=["\']viewport["\'][^>]*>/i',
+    '/<meta\s+(?:name=["\']viewport["\']|charset=)[^>]*>/i',
 ], ['<body>$1', '', ''], $html);
 
 $html = preg_replace_callback(
@@ -82,11 +94,13 @@ $html = preg_replace_callback(
     $html
 );
 
-$cssVer = filemtime(__DIR__ . '/assets/css/style.css');
-$jsVer  = filemtime(__DIR__ . '/assets/js/utils.js');
-
 $headAssets = <<<HTML
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="apple-touch-icon" href="assets/img/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
 <script>
     document.documentElement.dataset.theme = localStorage.getItem('tema')
         || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -95,10 +109,21 @@ $headAssets = <<<HTML
 <script src="assets/js/utils.js?v={$jsVer}" defer></script>
 HTML;
 
+$favUrl = 'orario.php?cat=' . urlencode($cat) . '&file=' . rawurlencode($file);
 $aperturaCard = '<main class="card card-orario">'
     . '<a href="index.php" class="btn-indietro btn-floating-left">&larr; Torna alla ricerca</a>'
     . renderIntestazione()
-    . '<h2 class="titolo-orario">' . e($prefisso . $titolo) . '</h2>';
+    . '<div class="titolo-orario-row">'
+    . '<h2 class="titolo-orario">' . e($prefisso . $titolo) . '</h2>'
+    . '<button type="button" id="fav-toggle" class="fav-btn"'
+    . ' data-url="' . e($favUrl) . '"'
+    . ' data-label="' . e($titolo) . '"'
+    . ' data-tipo="' . e($tipo) . '"'
+    . ' aria-pressed="false" title="Salva nei preferiti">'
+    . '<span class="fav-star" aria-hidden="true">&#9734;</span>'
+    . '<span class="fav-text">Preferito</span>'
+    . '</button>'
+    . '</div>';
 
 $html = preg_replace(
     ['/<\/head>/i', '/(<body\b[^>]*>)/i', '/(<table\b)/i', '/(<\/table>)/i', '/<\/body>/i'],

@@ -1,6 +1,22 @@
 <?php
 require_once __DIR__ . '/src/logica.php';
 
+$cssVer = filemtime(__DIR__ . '/assets/css/style.css') ?: 0;
+$jsVer  = filemtime(__DIR__ . '/assets/js/utils.js') ?: 0;
+$mClassi  = @filemtime(__DIR__ . '/Classi') ?: 0;
+$mDocenti = @filemtime(__DIR__ . '/Docenti') ?: 0;
+$mAule    = @filemtime(__DIR__ . '/Aule') ?: 0;
+$lastModified = max(
+    filemtime(__FILE__) ?: 0,
+    filemtime(__DIR__ . '/src/logica.php') ?: 0,
+    $cssVer,
+    $jsVer,
+    $mClassi,
+    $mDocenti,
+    $mAule
+);
+inviaCacheHeaders("index|{$mClassi}|{$mDocenti}|{$mAule}", $lastModified);
+
 $classi  = caricaCategoria('Classi', 'Classe');
 $docenti = caricaCategoria('Docenti', 'Docente');
 $aule    = caricaCategoria('Aule', 'Aula');
@@ -43,13 +59,17 @@ asort($pianiDisponibili);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="apple-touch-icon" href="assets/img/logo.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <title>Orario Scolastico - I.T.E.T. "Luigi Di Maggio"</title>
     <script>
         document.documentElement.dataset.theme = localStorage.getItem('tema')
             || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     </script>
-    <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
-    <script src="assets/js/utils.js?v=<?= filemtime(__DIR__ . '/assets/js/utils.js') ?>" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=<?= $cssVer ?>">
+    <script src="assets/js/utils.js?v=<?= $jsVer ?>" defer></script>
 </head>
 <body>
     <main class="card">
@@ -61,6 +81,7 @@ asort($pianiDisponibili);
                 <button type="button" class="tab" data-cat="Classe">Classi</button>
                 <button type="button" class="tab" data-cat="Docente">Docenti</button>
                 <button type="button" class="tab" data-cat="Aula">Aule</button>
+                <button type="button" class="tab tab-fav" data-cat="Preferiti">&#9733; Preferiti</button>
             </div>
 
             <div class="search-box">
@@ -118,6 +139,15 @@ asort($pianiDisponibili);
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
+        </section>
+
+        <section class="preferiti-box" id="preferiti-box" hidden>
+            <div class="sezione-head">
+                <h2>I tuoi preferiti</h2>
+                <span class="count" id="preferiti-count">0</span>
+            </div>
+            <div class="grid" id="preferiti-grid"></div>
+            <p class="empty-msg" id="preferiti-empty" hidden>Nessun preferito salvato. Apri un orario e clicca su ☆ Preferito per aggiungerlo qui.</p>
         </section>
 
         <div class="griglie">
