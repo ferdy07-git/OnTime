@@ -12,35 +12,19 @@
 
 ## Anteprima
 
-<table>
-  <tr>
-    <th width="50%">Desktop — Home</th>
-    <th width="50%">Desktop — Orario</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top">
-      <img src="docs/screenshots/desktop-home.jpg" alt="Home Desktop">
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/screenshots/desktop-orario.jpg" alt="Orario Desktop">
-    </td>
-  </tr>
-</table>
+### Desktop
+<p align="center">
+  <img src="docs/screenshots/desktop-home.jpg" alt="Home Desktop" width="48%">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/desktop-orario.jpg" alt="Orario Desktop" width="48%">
+</p>
 
-<table>
-  <tr>
-    <th width="50%">Mobile — Home</th>
-    <th width="50%">Mobile — Orario</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top">
-      <img src="docs/screenshots/mobile-home.jpg" alt="Home Mobile" width="270">
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/screenshots/mobile-orario.jpg" alt="Orario Mobile" width="270">
-    </td>
-  </tr>
-</table>
+### Mobile
+<p align="center">
+  <img src="docs/screenshots/mobile-home.jpg" alt="Home Mobile" width="270">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-orario.jpg" alt="Orario Mobile" width="270">
+</p>
 
 ---
 
