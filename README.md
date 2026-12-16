@@ -1,6 +1,12 @@
-# OnTime — Orario Scolastico I.T.E.T. "Luigi Di Maggio"
+<p align="center">
+  <img src="assets/img/OnTime.png" alt="Logo OnTime" width="90">
+</p>
 
-Applicazione web PHP leggera e responsive per la consultazione rapida degli orari scolastici di **Classi**, **Docenti** e **Aule** dell'**Istituto Tecnico Economico Tecnologico "Luigi Di Maggio"** di San Giovanni Rotondo, progettata per affiancarsi direttamente all'esportazione web di **Orario Facile 10** servita tramite **Caddy**.
+<h1 align="center">OnTime — Orario Scolastico I.T.E.T. "Luigi Di Maggio"</h1>
+
+<p align="center">
+  Applicazione web PHP leggera e responsive per la consultazione rapida degli orari scolastici di <strong>Classi</strong>, <strong>Docenti</strong> e <strong>Aule</strong> dell'<strong>Istituto Tecnico Economico Tecnologico "Luigi Di Maggio"</strong> di San Giovanni Rotondo, progettata per affiancarsi direttamente all'esportazione web di <strong>Orario Facile 10</strong> servita tramite <strong>Caddy</strong>.
+</p>
 
 ---
 
