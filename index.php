@@ -4,7 +4,7 @@ require_once __DIR__ . '/src/logica.php';
 $sezioni = [
     ['titolo' => 'Classi',            'tipo' => 'Classe',  'dati' => caricaCategoria('Classi', 'Classe'),   'griglia' => 'grid-classi'],
     ['titolo' => 'Docenti',           'tipo' => 'Docente', 'dati' => caricaCategoria('Docenti', 'Docente'), 'griglia' => ''],
-    ['titolo' => 'Aule e Laboratori', 'tipo' => 'Aula',    'dati' => caricaCategoria('Aule', 'Aula'),       'griglia' => ''],
+    ['titolo' => 'Aule', 'tipo' => 'Aula',    'dati' => caricaCategoria('Aule', 'Aula'),       'griglia' => ''],
 ];
 ?>
 <!DOCTYPE html>
