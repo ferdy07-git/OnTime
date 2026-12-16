@@ -1,24 +1,46 @@
 <p align="center">
-  <img src="assets/img/OnTime.png" alt="Logo OnTime" width="90">
+  <img src="assets/img/OnTime.png" alt="Logo OnTime" width="76">
 </p>
 
 <h1 align="center">OnTime — Orario Scolastico I.T.E.T. "Luigi Di Maggio"</h1>
 
 <p align="center">
-  Applicazione web PHP leggera e responsive per la consultazione rapida degli orari scolastici di <strong>Classi</strong>, <strong>Docenti</strong> e <strong>Aule</strong> dell'<strong>Istituto Tecnico Economico Tecnologico "Luigi Di Maggio"</strong> di San Giovanni Rotondo, progettata per affiancarsi direttamente all'esportazione web di <strong>Orario Facile 10</strong> servita tramite <strong>Caddy</strong>.
+  Applicazione web PHP leggera e responsive per la consultazione rapida degli orari scolastici di <strong>Classi</strong>, <strong>Docenti</strong> e <strong>Aule</strong> dell'<strong>I.T.E.T. "Luigi Di Maggio"</strong> di San Giovanni Rotondo, progettata per affiancarsi all'esportazione di <strong>Orario Facile 10</strong> su <strong>Caddy</strong>.
 </p>
 
 ---
 
 ## Anteprima
 
-| Desktop — Home | Desktop — Orario |
-| :---: | :---: |
-| ![Home Desktop](docs/screenshots/desktop-home.jpg) | ![Orario Desktop](docs/screenshots/desktop-orario.jpg) |
+<table>
+  <tr>
+    <th width="50%">Desktop — Home</th>
+    <th width="50%">Desktop — Orario</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/desktop-home.jpg" alt="Home Desktop">
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/desktop-orario.jpg" alt="Orario Desktop">
+    </td>
+  </tr>
+</table>
 
-| Mobile — Home | Mobile — Orario |
-| :---: | :---: |
-| <img src="docs/screenshots/mobile-home.jpg" alt="Home Mobile" width="260"> | <img src="docs/screenshots/mobile-orario.jpg" alt="Orario Mobile" width="260"> |
+<table>
+  <tr>
+    <th width="50%">Mobile — Home</th>
+    <th width="50%">Mobile — Orario</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/mobile-home.jpg" alt="Home Mobile" width="270">
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/mobile-orario.jpg" alt="Orario Mobile" width="270">
+    </td>
+  </tr>
+</table>
 
 ---
 
