@@ -51,3 +51,35 @@ orario.itdimaggio.edu.it {
     php_fastcgi unix//run/php/php-fpm.sock
     file_server
 }
+```
+
+3. Ogni volta che Orario Facile 10 aggiorna i file `.html` nelle tre cartelle, la web app riflette immediatamente le modifiche senza richiedere alcun intervento manuale.
+
+### 2. Importazione rapida in locale per test o sviluppo
+Per testare l'applicazione su un PC locale (es. XAMPP su Windows) scaricando tutti gli orari aggiornati dal server Caddy della scuola, apri PowerShell nella cartella del progetto ed esegui:
+
+```powershell
+Add-Type -AssemblyName System.Web
+foreach ($cat in @("Classi", "Docenti", "Aule")) {
+    New-Item -ItemType Directory -Force -Path $cat | Out-Null
+    $base = "https://orario.itdimaggio.edu.it/2026/$cat/"
+    $html = (Invoke-WebRequest -Uri $base -UseBasicParsing).Content
+    $links = [regex]::Matches($html, 'href="([^"]+\.html)"') |
+             ForEach-Object { [System.Net.WebUtility]::HtmlDecode($_.Groups[1].Value) } |
+             Select-Object -Unique
+
+    foreach ($href in $links) {
+        $file = Split-Path -Leaf ([uri]::UnescapeDataString($href))
+        $url  = $base + [uri]::EscapeUriString($file)
+        Invoke-WebRequest -Uri $url -OutFile (Join-Path $cat $file)
+    }
+}
+```
+
+Apri poi `http://localhost/Gestione_Orari_ITET_Di_Maggio/index.php` nel browser.
+
+---
+
+## Licenza
+
+Distribuito sotto licenza inclusa nel file [`LICENSE`](LICENSE).
