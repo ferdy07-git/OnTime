@@ -193,11 +193,14 @@ function renderIntestazione(): string
 
 function renderFooter(): string
 {
+    $ver = trim((string) @file_get_contents(__DIR__ . '/version.txt'));
+    $versione = e($ver !== '' ? $ver : 'v3.1.1');
+
     return <<<HTML
     <footer class="app-footer">
         <div class="app-brand">
             <img src="assets/img/OnTime.png" alt="OnTime" width="32" height="32">
-            <span><strong>OnTime</strong> v3.0</span>
+            <span><strong>OnTime</strong> {$versione}</span>
         </div>
         <a href="https://github.com/ferdy07-git/Orario-scolastico-itet-dimaggio" target="_blank" rel="noopener noreferrer" class="app-github">GitHub</a>
     </footer>
