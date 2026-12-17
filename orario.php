@@ -114,7 +114,9 @@ HTML;
 
 $favUrl = 'orario.php?cat=' . urlencode($cat) . '&file=' . rawurlencode($file);
 $aperturaCard = '<main class="card card-orario">'
-    . '<a href="index.php" class="btn-indietro btn-floating-left">&larr; Torna alla ricerca</a>'
+    . '<a href="index.php" class="btn-indietro btn-floating-left">'
+    . '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9"></path><path d="M9 21v-8h6v8"></path></svg>'
+    . 'Torna alla homepage</a>'
     . renderIntestazione()
     . '<div class="titolo-orario-row">'
     . '<h2 class="titolo-orario">' . e($prefisso . $titolo) . '</h2>'
